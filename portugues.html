@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Português - EduGame</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>EduGame</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Início</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">Português</a>
+                </li>
+            </ul>
+            <div class="user-info">
+                <div class="user-score">
+                    <i class="fas fa-star"></i>
+                    <span id="total-score">0</span> pontos
+                </div>
+                <div class="user-level">
+                    <i class="fas fa-trophy"></i>
+                    <span id="user-level">Nível 1</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main style="margin-top: 70px;">
+        <div class="subject-header" style="background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; padding: 60px 20px; text-align: center;">
+            <div class="container">
+                <i class="fas fa-book-open" style="font-size: 4rem; margin-bottom: 20px;"></i>
+                <h1>Português</h1>
+                <p>Domine a língua portuguesa com atividades gamificadas</p>
+            </div>
+        </div>
+
+        <div class="container" style="padding: 40px 20px;">
+            <div class="lessons-grid">
+                <!-- Gramática -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-spell-check"></i>
+                    </div>
+                    <h3>Gramática</h3>
+                    <p>Aprenda as regras da língua portuguesa</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Classes Gramaticais</span>
+                        <span class="topic">Sintaxe</span>
+                        <span class="topic">Concordância</span>
+                    </div>
+                    <button class="lesson-button" onclick="startLesson('gramatica')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Literatura -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-feather-alt"></i>
+                    </div>
+                    <h3>Literatura</h3>
+                    <p>Explore o mundo da literatura brasileira</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Escolas Literárias</span>
+                        <span class="topic">Autores Clássicos</span>
+                        <span class="topic">Análise de Obras</span>
+                    </div>
+                    <button class="lesson-button" onclick="startLesson('literatura')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Redação -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3>Redação</h3>
+                    <p>Desenvolva suas habilidades de escrita</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Tipos de Texto</span>
+                        <span class="topic">Argumentação</span>
+                        <span class="topic">Coesão e Coerência</span>
+                    </div>
+                    <button class="lesson-button" onclick="startLesson('redacao')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Interpretação -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Interpretação</h3>
+                    <p>Aprimore sua compreensão textual</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Leitura Crítica</span>
+                        <span class="topic">Inferências</span>
+                        <span class="topic">Contexto</span>
+                    </div>
+                    <button class="lesson-button" onclick="startLesson('interpretacao')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para lições -->
+    <div id="lesson-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="lesson-content">
+                <!-- Conteúdo da lição será inserido aqui -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="portugues.js"></script>
+</body>
+</html>

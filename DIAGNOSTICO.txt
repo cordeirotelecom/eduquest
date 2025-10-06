@@ -1,0 +1,160 @@
+🔍 GUIA DE DIAGNÓSTICO - NAVEGAÇÃO ENTRE PÁGINAS
+================================================
+
+✅ CORREÇÕES APLICADAS:
+-----------------------
+1. Adicionados console.log em TODAS as funções de navegação
+2. Logs mostram exatamente onde o usuário está
+3. Sistema de debug completo implementado
+
+🧪 COMO TESTAR E DIAGNOSTICAR:
+------------------------------
+
+PASSO 1: Abrir o Console do Navegador
+--------------------------------------
+1. Abra o arquivo: eduquest-menu.html
+2. Pressione F12 (abre ferramentas de desenvolvedor)
+3. Clique na aba "Console"
+4. Deixe o console aberto durante os testes
+
+PASSO 2: Verificar Logs de Inicialização
+-----------------------------------------
+Ao abrir a página, você DEVE ver:
+✅ "📦 EduQuest Menu carregado!"
+✅ "🆕 Nenhum save encontrado. Pronto para novo jogo!" OU "💾 Dados salvos encontrados!"
+✅ "✅ Menu inicializado com sucesso!"
+
+Se NÃO aparecer: há erro de JavaScript (veja mensagens em vermelho)
+
+PASSO 3: Testar Navegação - Botão "Começar Aventura"
+----------------------------------------------------
+Clique em "🚀 Começar Aventura"
+
+Deve aparecer no console:
+✅ "🎯 Navegando para seleção de carreira..."
+✅ "✅ Tela de carreira exibida!"
+
+Comportamento esperado:
+- Tela inicial some
+- Aparece grade com 6 profissões
+
+Se NÃO funcionar:
+❌ Verifique mensagens de erro no console
+❌ Veja se há mensagens em vermelho
+
+PASSO 4: Testar Seleção de Profissão
+-------------------------------------
+Clique em qualquer profissão (ex: Engenheiro)
+
+Deve aparecer no console:
+✅ "👔 Profissão selecionada: engineer" (ou outra)
+✅ "✅ Botão de confirmar habilitado!"
+
+Comportamento esperado:
+- Card da profissão ganha borda verde com ✓
+- Botão "Confirmar Profissão" fica ativo (não mais cinza)
+
+PASSO 5: Confirmar Profissão
+-----------------------------
+Clique em "✓ Confirmar Profissão"
+
+Deve aparecer no console:
+✅ "✓ Confirmando profissão..."
+✅ "✅ Profissão confirmada: engineer"
+✅ "📚 Navegando para tutorial..."
+✅ "✅ Tutorial exibido!"
+
+Comportamento esperado:
+- Tela de profissões some
+- Aparece tutorial passo 1/5
+
+PASSO 6: Navegar pelo Tutorial
+-------------------------------
+Clique em "Próximo →" (5 vezes)
+
+No último passo, clique em "Criar Personagem! 🎨"
+
+Deve aparecer no console:
+✅ "🎨 Navegando para criação de personagem..."
+✅ "✅ Criador de personagem exibido!"
+
+Comportamento esperado:
+- Tutorial some
+- Aparece tela de customização de personagem
+
+PASSO 7: Finalizar e Iniciar Jogo
+----------------------------------
+1. Digite seu nome
+2. Customize o personagem (opcional)
+3. Clique em "🚀 Começar Jogo!"
+
+Deve aparecer no console:
+✅ "🚀 Iniciando jogo..."
+✅ "💾 Salvando estado do jogo: {objeto com dados}"
+✅ "🎮 Redirecionando para eduquest-game.html..."
+
+Comportamento esperado:
+- Página muda para eduquest-game.html
+- Jogo inicia com cenário desenhado
+
+🚨 PROBLEMAS COMUNS E SOLUÇÕES:
+-------------------------------
+
+PROBLEMA 1: "Nada acontece ao clicar nos botões"
+CAUSA: Erro de JavaScript bloqueando execução
+SOLUÇÃO: Veja o console - deve haver mensagem de erro em vermelho
+         Procure por: "Uncaught", "ReferenceError", "TypeError"
+
+PROBLEMA 2: "Console não mostra nenhuma mensagem"
+CAUSA: JavaScript não está sendo carregado
+SOLUÇÃO: Verifique se o arquivo foi salvo corretamente
+         Recarregue a página (Ctrl+F5)
+
+PROBLEMA 3: "Telas se sobrepõem"
+CAUSA: Múltiplas divs visíveis ao mesmo tempo
+SOLUÇÃO: Veja no console qual função NÃO está sendo chamada
+         Verifique se todos os botões têm onclick="nomeDaFuncao()"
+
+PROBLEMA 4: "Página em branco"
+CAUSA: Erro grave de sintaxe no HTML/CSS/JS
+SOLUÇÃO: Pressione F12 e veja erros no console
+         Procure por erros de parse/sintaxe
+
+PROBLEMA 5: "Não vai para eduquest-game.html"
+CAUSA: Arquivo não existe OU está em pasta diferente
+SOLUÇÃO: Verifique se eduquest-game.html está na MESMA pasta
+         Veja no console se há erro 404 (arquivo não encontrado)
+
+📋 CHECKLIST DE VERIFICAÇÃO:
+----------------------------
+☐ Console mostra "📦 EduQuest Menu carregado!"
+☐ Botão "Começar Aventura" funciona (mostra profissões)
+☐ Posso clicar em uma profissão
+☐ Botão "Confirmar Profissão" fica ativo
+☐ Tutorial aparece após confirmar
+☐ Posso navegar pelos 5 passos do tutorial
+☐ Criador de personagem aparece
+☐ Posso digitar nome e customizar
+☐ Botão "Começar Jogo" redireciona para game.html
+
+✅ TODOS OS ITENS MARCADOS = SISTEMA FUNCIONANDO!
+
+🆘 SE AINDA NÃO FUNCIONAR:
+-------------------------
+1. Copie TODAS as mensagens do console
+2. Tire screenshot da tela
+3. Informe qual botão clicou e o que aconteceu
+4. Compartilhe os erros (mensagens em vermelho)
+
+💡 DICA EXTRA:
+--------------
+Limpe o cache do navegador:
+- Chrome/Edge: Ctrl+Shift+Del > Limpar cache
+- Firefox: Ctrl+Shift+Del > Cache
+- Depois recarregue: Ctrl+F5
+
+Isso garante que está usando a versão mais recente dos arquivos!
+
+========================================
+Sistema de Debug implementado com sucesso! ✅
+Agora é possível rastrear exatamente onde o problema ocorre.

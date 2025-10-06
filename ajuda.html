@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Ajuda - EduQuest</title>
+    <link rel="stylesheet" href="styles-main.css">
+    <style>
+        .page-header {
+            padding: 150px 5% 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        .help-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 5%;
+        }
+        .faq-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .faq-item:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .faq-question {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-answer {
+            color: #666;
+            line-height: 1.8;
+            display: none;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        .help-category {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+        }
+        .help-category h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🎓 EduQuest</div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="index.html#features">Recursos</a></li>
+                <li><a href="index.html#subjects">Matérias</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="ajuda.html">Ajuda</a></li>
+                <li><a href="eduquest-menu.html" class="nav-cta">🚀 Jogar Agora</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Central de Ajuda</h1>
+        <p>Encontre respostas para as perguntas mais frequentes</p>
+    </section>
+
+    <!-- Help Content -->
+    <section class="help-section">
+        <div class="help-category">
+            <h2>🎮 Como Jogar</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Como começar a jogar?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>1. Clique no botão "Jogar Agora" na página inicial</p>
+                    <p>2. Escolha uma das 6 profissões disponíveis (Engenheiro, Escritor, Geógrafo, Historiador, Cientista ou Polímata)</p>
+                    <p>3. Complete o tutorial de 5 etapas</p>
+                    <p>4. Crie seu personagem customizado</p>
+                    <p>5. Digite seu nome e comece a aventura!</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    O que são as profissões e para que servem?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Cada profissão oferece bônus especiais em determinadas matérias:</p>
+                    <p><strong>• Engenheiro:</strong> +50% XP em Matemática, +30% em Ciências</p>
+                    <p><strong>• Escritor:</strong> +50% XP em Português, +30% em História</p>
+                    <p><strong>• Geógrafo:</strong> +50% XP em Geografia, +30% em História</p>
+                    <p><strong>• Historiador:</strong> +50% XP em História, +30% em Geografia</p>
+                    <p><strong>• Cientista:</strong> +50% XP em Ciências, +30% em Matemática</p>
+                    <p><strong>• Polímata:</strong> +20% XP em todas as matérias</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Como funciona o sistema de XP e níveis?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Você ganha XP ao responder questões corretamente. O XP ganho depende da sua profissão e da matéria da questão.</p>
+                    <p>Ao acumular XP suficiente, você sobe de nível! Cada nível requer mais XP que o anterior (1.5x).</p>
+                    <p>Níveis mais altos desbloqueiam conquistas especiais e mostram seu progresso.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="help-category">
+            <h2>📚 Sobre as Questões</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Quantas questões estão disponíveis?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>O EduQuest possui mais de 250 questões distribuídas em 5 matérias:</p>
+                    <p>• Português: 50 questões</p>
+                    <p>• Matemática: 50 questões</p>
+                    <p>• História: 50 questões</p>
+                    <p>• Geografia: 50 questões</p>
+                    <p>• Ciências: 50 questões</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    As questões têm níveis de dificuldade?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Sim! Cada questão tem um nível de dificuldade:</p>
+                    <p><strong>Nível 1:</strong> Questões básicas e fundamentais</p>
+                    <p><strong>Nível 2:</strong> Questões intermediárias</p>
+                    <p><strong>Nível 3:</strong> Questões avançadas e desafiadoras</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    O que são as explicações e curiosidades?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Cada questão vem com uma <strong>explicação detalhada</strong> que ajuda você a entender por que a resposta está correta.</p>
+                    <p>Além disso, há uma <strong>curiosidade educacional</strong> relacionada ao tema, para expandir ainda mais seu conhecimento!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="help-category">
+            <h2>⚙️ Configurações e Progresso</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Meu progresso é salvo?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Sim! O EduQuest salva automaticamente seu progresso no navegador usando LocalStorage.</p>
+                    <p>Isso inclui: personagem, profissão, nível, XP, pontuação, questões respondidas e conquistas.</p>
+                    <p><strong>Importante:</strong> O progresso é salvo localmente no seu navegador. Se limpar os dados do navegador, o progresso será perdido.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Posso mudar de profissão depois?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Atualmente, a profissão é definida no início do jogo. Para trocar, você precisará iniciar um novo jogo.</p>
+                    <p>Estamos trabalhando em um sistema que permitirá trocar de profissão mantendo o progresso!</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Como resetar meu progresso?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Para começar do zero:</p>
+                    <p>1. Abra as ferramentas de desenvolvedor (F12)</p>
+                    <p>2. Vá para a aba "Application" ou "Armazenamento"</p>
+                    <p>3. Encontre "Local Storage" > seu site</p>
+                    <p>4. Delete a chave "eduquest_gamestate"</p>
+                    <p>5. Recarregue a página</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="help-category">
+            <h2>🛠️ Problemas Técnicos</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    O jogo não está carregando
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Tente estas soluções:</p>
+                    <p>1. Recarregue a página (Ctrl+F5)</p>
+                    <p>2. Limpe o cache do navegador</p>
+                    <p>3. Verifique sua conexão com a internet</p>
+                    <p>4. Tente usar outro navegador (recomendamos Chrome, Firefox ou Edge)</p>
+                    <p>5. Desative extensões do navegador que possam interferir</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Qual navegador devo usar?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>O EduQuest funciona melhor em navegadores modernos:</p>
+                    <p>✅ Google Chrome (versão 90+)</p>
+                    <p>✅ Mozilla Firefox (versão 88+)</p>
+                    <p>✅ Microsoft Edge (versão 90+)</p>
+                    <p>✅ Safari (versão 14+)</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Funciona no celular?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Sim! O site é responsivo e funciona em tablets e smartphones.</p>
+                    <p>Recomendamos usar em modo paisagem (horizontal) para melhor experiência.</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 4rem; padding: 3rem; background: var(--light); border-radius: 20px;">
+            <h2 style="color: var(--primary); margin-bottom: 1rem;">Ainda tem dúvidas?</h2>
+            <p style="color: #666; margin-bottom: 2rem;">Visite nosso repositório no GitHub para mais informações e suporte</p>
+            <a href="https://github.com/cordeirotelecom" target="_blank" class="btn btn-primary">
+                💻 GitHub
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🎓 EduQuest</h3>
+                <p>Transformando educação em aventura desde 2025.</p>
+                <div class="social-links">
+                    <a href="https://github.com/cordeirotelecom" class="social-link" target="_blank">💻</a>
+                    <a href="#" class="social-link">📧</a>
+                    <a href="#" class="social-link">🐦</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="index.html#features">Recursos</a></li>
+                    <li><a href="index.html#subjects">Matérias</a></li>
+                    <li><a href="eduquest-menu.html">Jogar</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Informações</h3>
+                <ul>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="ajuda.html">Central de Ajuda</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <ul>
+                    <li>💻 GitHub: cordeirotelecom</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 EduQuest. Todos os direitos reservados. | Feito com ❤️ para educação.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // FAQ Toggle
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

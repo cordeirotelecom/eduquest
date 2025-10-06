@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geografia - EduGame</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>EduGame</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Início</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">Geografia</a>
+                </li>
+            </ul>
+            <div class="user-info">
+                <div class="user-score">
+                    <i class="fas fa-star"></i>
+                    <span id="total-score">0</span> pontos
+                </div>
+                <div class="user-level">
+                    <i class="fas fa-trophy"></i>
+                    <span id="user-level">Nível 1</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main style="margin-top: 70px;">
+        <div class="subject-header" style="background: linear-gradient(135deg, #27ae60, #229954); color: white; padding: 60px 20px; text-align: center;">
+            <div class="container">
+                <i class="fas fa-globe-americas" style="font-size: 4rem; margin-bottom: 20px;"></i>
+                <h1>Geografia</h1>
+                <p>Explore o mundo e descubra seus fenômenos naturais e humanos</p>
+            </div>
+        </div>
+
+        <div class="container" style="padding: 40px 20px;">
+            <!-- Mapa Interativo do Brasil -->
+            <div class="interactive-map-section">
+                <h2><i class="fas fa-map-marked-alt"></i> Mapa Interativo do Brasil</h2>
+                <div class="brazil-map">
+                    <div class="map-info">
+                        <h3>Regiões do Brasil</h3>
+                        <p>Clique em uma região para aprender mais:</p>
+                    </div>
+                    <div class="regions-grid">
+                        <div class="region-card norte" onclick="showRegionInfo('norte')">
+                            <i class="fas fa-tree"></i>
+                            <h4>Norte</h4>
+                            <p>7 estados</p>
+                        </div>
+                        <div class="region-card nordeste" onclick="showRegionInfo('nordeste')">
+                            <i class="fas fa-sun"></i>
+                            <h4>Nordeste</h4>
+                            <p>9 estados</p>
+                        </div>
+                        <div class="region-card centrooeste" onclick="showRegionInfo('centrooeste')">
+                            <i class="fas fa-tractor"></i>
+                            <h4>Centro-Oeste</h4>
+                            <p>3 estados + DF</p>
+                        </div>
+                        <div class="region-card sudeste" onclick="showRegionInfo('sudeste')">
+                            <i class="fas fa-city"></i>
+                            <h4>Sudeste</h4>
+                            <p>4 estados</p>
+                        </div>
+                        <div class="region-card sul" onclick="showRegionInfo('sul')">
+                            <i class="fas fa-snowflake"></i>
+                            <h4>Sul</h4>
+                            <p>3 estados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lessons-grid">
+                <!-- Brasil - Regiões -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-map"></i>
+                    </div>
+                    <h3>Brasil - Regiões</h3>
+                    <p>Conheça as 5 regiões brasileiras</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Norte</span>
+                        <span class="topic">Nordeste</span>
+                        <span class="topic">Centro-Oeste</span>
+                        <span class="topic">Sudeste</span>
+                        <span class="topic">Sul</span>
+                    </div>
+                    <button class="lesson-button" onclick="startGeoLesson('regioes')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Geografia Física -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Geografia Física</h3>
+                    <p>Relevo, clima, vegetação e hidrografia</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Relevo</span>
+                        <span class="topic">Clima</span>
+                        <span class="topic">Vegetação</span>
+                        <span class="topic">Rios</span>
+                    </div>
+                    <button class="lesson-button" onclick="startGeoLesson('fisica')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Mundo - Continentes -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Continentes e Oceanos</h3>
+                    <p>Geografia mundial e países</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Continentes</span>
+                        <span class="topic">Oceanos</span>
+                        <span class="topic">Países</span>
+                        <span class="topic">Capitais</span>
+                    </div>
+                    <button class="lesson-button" onclick="startGeoLesson('mundo')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- População e Economia -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Geografia Humana</h3>
+                    <p>População, urbanização e economia</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Demografia</span>
+                        <span class="topic">Urbanização</span>
+                        <span class="topic">Economia</span>
+                        <span class="topic">Cultura</span>
+                    </div>
+                    <button class="lesson-button" onclick="startGeoLesson('humana')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Meio Ambiente -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Meio Ambiente</h3>
+                    <p>Sustentabilidade e questões ambientais</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Amazônia</span>
+                        <span class="topic">Poluição</span>
+                        <span class="topic">Desmatamento</span>
+                        <span class="topic">Soluções</span>
+                    </div>
+                    <button class="lesson-button" onclick="startGeoLesson('ambiente')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Quiz de Capitais -->
+                <div class="lesson-card special-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <h3>Desafio de Capitais</h3>
+                    <p>Teste seus conhecimentos sobre capitais</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Brasil</span>
+                        <span class="topic">América do Sul</span>
+                        <span class="topic">Europa</span>
+                        <span class="topic">Mundo</span>
+                    </div>
+                    <button class="lesson-button special-button" onclick="startCapitalGame()">
+                        <i class="fas fa-trophy"></i> Jogar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Jogo de Capitais -->
+            <div class="geo-game">
+                <h2><i class="fas fa-gamepad"></i> Qual é a Capital?</h2>
+                <div class="capital-game">
+                    <div class="game-stats">
+                        <div class="stat">
+                            <span class="stat-label">Pontos:</span>
+                            <span id="capital-score">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Acertos:</span>
+                            <span id="capital-correct">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Streak:</span>
+                            <span id="capital-streak">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="game-area">
+                        <div id="capital-question" class="geo-question">
+                            Clique em "Novo Jogo" para começar!
+                        </div>
+                        <div class="capital-options" id="capital-options">
+                            <!-- Opções serão inseridas aqui -->
+                        </div>
+                        <button onclick="startCapitalGame()" class="game-btn start-btn">Novo Jogo</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fatos Geográficos -->
+            <div class="geo-facts">
+                <h2><i class="fas fa-lightbulb"></i> Você Sabia?</h2>
+                <div class="facts-grid">
+                    <div class="fact-card">
+                        <i class="fas fa-water"></i>
+                        <h4>Rio Amazonas</h4>
+                        <p>É o maior rio do mundo em volume de água, despejando mais água no oceano que os próximos 7 maiores rios juntos!</p>
+                    </div>
+                    <div class="fact-card">
+                        <i class="fas fa-tree"></i>
+                        <h4>Floresta Amazônica</h4>
+                        <p>Produz 20% do oxigênio da Terra e abriga 10% de todas as espécies do planeta!</p>
+                    </div>
+                    <div class="fact-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>População Brasileira</h4>
+                        <p>O Brasil é o 6º país mais populoso do mundo, com mais de 215 milhões de habitantes!</p>
+                    </div>
+                    <div class="fact-card">
+                        <i class="fas fa-globe-americas"></i>
+                        <h4>Extensão Territorial</h4>
+                        <p>O Brasil ocupa quase metade (47,3%) da América do Sul!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para informações das regiões -->
+    <div id="region-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="region-content">
+                <!-- Conteúdo da região será inserido aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para lições -->
+    <div id="lesson-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="lesson-content">
+                <!-- Conteúdo da lição será inserido aqui -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="geografia.js"></script>
+</body>
+</html>

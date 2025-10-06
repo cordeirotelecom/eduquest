@@ -1,0 +1,32 @@
+{
+  "name": "eduquest",
+  "version": "1.0.0",
+  "description": "Plataforma educacional gamificada com 250+ questões em 5 matérias do Ensino Fundamental",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cordeirotelecom/eduquest.git"
+  },
+  "keywords": [
+    "educação",
+    "gamificação",
+    "ensino-fundamental",
+    "quiz",
+    "jogos-educativos",
+    "português",
+    "matemática",
+    "história",
+    "geografia",
+    "ciências"
+  ],
+  "author": "cordeirotelecom",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/cordeirotelecom/eduquest/issues"
+  },
+  "homepage": "https://cordeirotelecom.github.io/eduquest"
+}

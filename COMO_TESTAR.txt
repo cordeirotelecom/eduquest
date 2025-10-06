@@ -1,0 +1,94 @@
+🎮 COMO TESTAR O EDUQUEST - GUIA COMPLETO
+==========================================
+
+✅ PROBLEMA RESOLVIDO!
+----------------------
+O problema de "carregando EduQuest..." foi corrigido!
+
+Correções aplicadas:
+1. ✅ Adicionado <script src="eduquest-game.js"></script> no arquivo HTML
+2. ✅ Implementada função window.onload() para inicialização do jogo
+3. ✅ Completadas TODAS as funções de desenho dos cenários:
+   - drawMatematicaObjects() - Prédios com janelas iluminadas
+   - drawHistoriaObjects() - Colunas greco-romanas, quadros, estátuas
+   - drawGeografiaObjects() - Montanhas, árvores, nuvens animadas
+   - drawCienciasObjects() - Tubos de ensaio com bolhas, átomos orbitando
+   - drawGround() - Chão com gradiente e detalhes de grama
+
+📂 ARQUIVOS DO SISTEMA
+----------------------
+✅ eduquest-menu.html (63 KB) - Menu principal com criação de personagem
+✅ eduquest-game.html (20 KB) - Interface do jogo
+✅ eduquest-game.js (19 KB) - Lógica completa do jogo
+✅ eduquest-questoes.js (106 KB) - 250 questões educacionais!
+
+🚀 COMO ABRIR O JOGO
+--------------------
+1. Navegue até a pasta:
+   C:\Users\corde\OneDrive\Desktop\gameficacao no ensino
+
+2. Clique duas vezes em: eduquest-menu.html
+
+3. O jogo abrirá no seu navegador padrão!
+
+📋 SEQUÊNCIA DE TELAS
+---------------------
+TELA 1 - Menu Inicial
+├── Escolha sua profissão (6 opções)
+├── Tutorial em 5 etapas
+└── Criar personagem (nome + customização)
+
+TELA 2 - Jogo Principal
+├── HUD superior (nome, nível, XP, pontos)
+├── Cenário animado por matéria
+├── Menu inferior (5 matérias)
+└── Sistema de questões
+
+🎯 FUNCIONALIDADES IMPLEMENTADAS
+---------------------------------
+✅ 250 questões educacionais (50 por matéria)
+✅ 5 cenários temáticos completos
+✅ Sistema de XP e níveis
+✅ Bônus por profissão
+✅ Salvamento automático (localStorage)
+✅ Animações e gradientes premium
+✅ Design responsivo
+
+🎨 MATÉRIAS DISPONÍVEIS
+-----------------------
+📝 Português - Biblioteca com estantes, livros flutuantes, lâmpadas
+🔢 Matemática - Cidade com prédios, símbolos matemáticos flutuando
+🏛️ História - Colunas romanas, quadros históricos, estátuas
+🌍 Geografia - Montanhas, árvores, nuvens animadas
+🔬 Ciências - Tubos de ensaio com bolhas, átomos orbitando
+
+💡 DICAS DE TESTE
+-----------------
+1. Teste criar personagens diferentes
+2. Escolha profissões variadas (cada uma tem bônus específico)
+3. Clique nos botões de matéria no menu inferior
+4. Observe as animações dos cenários
+5. Responda questões e veja explicações detalhadas
+
+🐛 SE ENCONTRAR ERROS
+--------------------
+Pressione F12 no navegador e veja o Console para mensagens de erro.
+
+Mensagens esperadas no console:
+✅ "📦 eduquest-game.js carregado com sucesso!"
+✅ "🎮 EduQuest iniciando..."
+✅ "✅ EduQuest carregado!"
+✅ "📊 Estado do jogo: {player: {...}, ...}"
+
+🎉 SUCESSO!
+-----------
+Se você ver o cenário desenhado (biblioteca, prédios, etc.), 
+o jogo está funcionando perfeitamente!
+
+Qualquer dúvida, verifique os arquivos:
+- eduquest-menu.html (menu)
+- eduquest-game.html (jogo)
+- eduquest-game.js (lógica)
+- eduquest-questoes.js (250 questões!)
+
+Bom jogo! 🚀

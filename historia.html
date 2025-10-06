@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>História - EduGame</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>EduGame</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Início</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">História</a>
+                </li>
+            </ul>
+            <div class="user-info">
+                <div class="user-score">
+                    <i class="fas fa-star"></i>
+                    <span id="total-score">0</span> pontos
+                </div>
+                <div class="user-level">
+                    <i class="fas fa-trophy"></i>
+                    <span id="user-level">Nível 1</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main style="margin-top: 70px;">
+        <div class="subject-header" style="background: linear-gradient(135deg, #f39c12, #e67e22); color: white; padding: 60px 20px; text-align: center;">
+            <div class="container">
+                <i class="fas fa-landmark" style="font-size: 4rem; margin-bottom: 20px;"></i>
+                <h1>História</h1>
+                <p>Viaje através do tempo e descubra os eventos que moldaram nosso mundo</p>
+            </div>
+        </div>
+
+        <div class="container" style="padding: 40px 20px;">
+            <!-- Linha do Tempo Interativa -->
+            <div class="timeline-section">
+                <h2><i class="fas fa-clock"></i> Linha do Tempo do Brasil</h2>
+                <div class="timeline">
+                    <div class="timeline-item" onclick="showTimelineEvent('descobrimento')">
+                        <div class="timeline-year">1500</div>
+                        <div class="timeline-content">
+                            <h4>Descobrimento do Brasil</h4>
+                            <p>Chegada de Pedro Álvares Cabral</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" onclick="showTimelineEvent('independencia')">
+                        <div class="timeline-year">1822</div>
+                        <div class="timeline-content">
+                            <h4>Independência do Brasil</h4>
+                            <p>Grito do Ipiranga - Dom Pedro I</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" onclick="showTimelineEvent('republica')">
+                        <div class="timeline-year">1889</div>
+                        <div class="timeline-content">
+                            <h4>Proclamação da República</h4>
+                            <p>Fim do Império - Marechal Deodoro</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" onclick="showTimelineEvent('vargas')">
+                        <div class="timeline-year">1930</div>
+                        <div class="timeline-content">
+                            <h4>Era Vargas</h4>
+                            <p>Getúlio Vargas assume o poder</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" onclick="showTimelineEvent('constituicao')">
+                        <div class="timeline-year">1988</div>
+                        <div class="timeline-content">
+                            <h4>Constituição Cidadã</h4>
+                            <p>Nova Constituição Democrática</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lessons-grid">
+                <!-- Brasil Colônia -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <h3>Brasil Colônia</h3>
+                    <p>Do descobrimento à colonização portuguesa</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Descobrimento</span>
+                        <span class="topic">Capitanias</span>
+                        <span class="topic">Escravidão</span>
+                        <span class="topic">Economia</span>
+                    </div>
+                    <button class="lesson-button" onclick="startHistoryLesson('colonia')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Brasil Império -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Brasil Império</h3>
+                    <p>Independência e período monárquico</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Independência</span>
+                        <span class="topic">Dom Pedro I</span>
+                        <span class="topic">Dom Pedro II</span>
+                        <span class="topic">Abolição</span>
+                    </div>
+                    <button class="lesson-button" onclick="startHistoryLesson('imperio')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Brasil República -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <h3>Brasil República</h3>
+                    <p>República Velha, Era Vargas e democracia</p>
+                    <div class="lesson-topics">
+                        <span class="topic">República Velha</span>
+                        <span class="topic">Era Vargas</span>
+                        <span class="topic">Ditadura</span>
+                        <span class="topic">Redemocratização</span>
+                    </div>
+                    <button class="lesson-button" onclick="startHistoryLesson('republica')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- História Mundial -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>História Mundial</h3>
+                    <p>Grandes civilizações e eventos mundiais</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Antiguidade</span>
+                        <span class="topic">Idade Média</span>
+                        <span class="topic">Grandes Guerras</span>
+                        <span class="topic">Mundo Moderno</span>
+                    </div>
+                    <button class="lesson-button" onclick="startHistoryLesson('mundial')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Cultura e Sociedade -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Cultura e Sociedade</h3>
+                    <p>Formação cultural e social brasileira</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Miscigenação</span>
+                        <span class="topic">Folclore</span>
+                        <span class="topic">Tradições</span>
+                        <span class="topic">Movimentos</span>
+                    </div>
+                    <button class="lesson-button" onclick="startHistoryLesson('cultura')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Personagens Históricos -->
+                <div class="lesson-card special-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-user-crown"></i>
+                    </div>
+                    <h3>Grandes Personagens</h3>
+                    <p>Figuras que marcaram a história</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Líderes</span>
+                        <span class="topic">Heróis</span>
+                        <span class="topic">Revolucionários</span>
+                        <span class="topic">Pensadores</span>
+                    </div>
+                    <button class="lesson-button special-button" onclick="startHistoryLesson('personagens')">
+                        <i class="fas fa-star"></i> Descobrir
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz História do Dia -->
+            <div class="daily-history-quiz">
+                <h2><i class="fas fa-calendar-day"></i> Fato Histórico do Dia</h2>
+                <div class="daily-fact">
+                    <div class="fact-content">
+                        <div class="fact-date">5 de Outubro</div>
+                        <h4 id="daily-fact-title">Proclamação da República</h4>
+                        <p id="daily-fact-description">
+                            Em 5 de outubro de 1988, foi promulgada a atual Constituição Brasileira, 
+                            conhecida como "Constituição Cidadã", marco da redemocratização do país.
+                        </p>
+                        <button class="daily-quiz-btn" onclick="startDailyQuiz()">
+                            <i class="fas fa-question-circle"></i> Quiz do Dia
+                        </button>
+                    </div>
+                    <div class="fact-image">
+                        <i class="fas fa-scroll"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jogo: Adivinha o Ano -->
+            <div class="history-game">
+                <h2><i class="fas fa-gamepad"></i> Adivinha o Ano</h2>
+                <div class="year-guessing-game">
+                    <div class="game-stats">
+                        <div class="stat">
+                            <span class="stat-label">Pontos:</span>
+                            <span id="history-game-score">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Acertos:</span>
+                            <span id="history-game-correct">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Nível:</span>
+                            <span id="history-game-level">Fácil</span>
+                        </div>
+                    </div>
+                    
+                    <div class="game-area">
+                        <div id="history-question" class="history-question">
+                            Clique em "Novo Jogo" para começar!
+                        </div>
+                        <div class="year-options" id="year-options">
+                            <!-- Opções serão inseridas aqui -->
+                        </div>
+                        <button onclick="startYearGame()" class="game-btn start-btn">Novo Jogo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para eventos da timeline -->
+    <div id="timeline-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="timeline-event-content">
+                <!-- Conteúdo do evento será inserido aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para lições -->
+    <div id="lesson-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="lesson-content">
+                <!-- Conteúdo da lição será inserido aqui -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="historia.js"></script>
+</body>
+</html>

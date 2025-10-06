@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemática - EduGame</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>EduGame</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Início</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">Matemática</a>
+                </li>
+            </ul>
+            <div class="user-info">
+                <div class="user-score">
+                    <i class="fas fa-star"></i>
+                    <span id="total-score">0</span> pontos
+                </div>
+                <div class="user-level">
+                    <i class="fas fa-trophy"></i>
+                    <span id="user-level">Nível 1</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main style="margin-top: 70px;">
+        <div class="subject-header" style="background: linear-gradient(135deg, #3498db, #2980b9); color: white; padding: 60px 20px; text-align: center;">
+            <div class="container">
+                <i class="fas fa-calculator" style="font-size: 4rem; margin-bottom: 20px;"></i>
+                <h1>Matemática</h1>
+                <p>Descubra a beleza dos números e resolva problemas fascinantes</p>
+            </div>
+        </div>
+
+        <div class="container" style="padding: 40px 20px;">
+            <!-- JOGO AVENTURA MATEMÁTICA - DESTAQUE -->
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; padding: 40px; margin-bottom: 40px; text-align: center; border: 5px solid #f39c12; box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5); animation: pulse-glow 2s infinite;">
+                <h2 style="color: #fff; font-size: 2.5rem; margin-bottom: 20px;">
+                    <i class="fas fa-rocket"></i> 🎮 AVENTURA MATEMÁTICA - JOGO NOVO!
+                </h2>
+                <p style="color: #fff; font-size: 1.3rem; margin: 20px 0; line-height: 1.6;">
+                    Um jogo de plataforma emocionante onde você responde perguntas matemáticas para sobreviver aos obstáculos!
+                </p>
+                <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; margin: 25px 0;">
+                    <p style="color: #fff; margin: 12px 0; font-size: 1.1rem;">✅ Desvie de obstáculos com movimentos reais (←→↑↓)</p>
+                    <p style="color: #fff; margin: 12px 0; font-size: 1.1rem;">🧮 Responda 20 perguntas de matemática</p>
+                    <p style="color: #fff; margin: 12px 0; font-size: 1.1rem;">🏆 Complete os 5 desafios e ganhe 500+ pontos!</p>
+                    <p style="color: #fff; margin: 12px 0; font-size: 1.1rem;">🎯 4 níveis de dificuldade progressiva</p>
+                </div>
+                <button onclick="window.location.href='jogo-matematica.html'" style="background: linear-gradient(135deg, #f39c12, #e67e22); color: white; border: none; padding: 25px 50px; font-size: 1.5rem; font-weight: bold; border-radius: 50px; cursor: pointer; box-shadow: 0 8px 25px rgba(243, 156, 18, 0.6); transition: all 0.3s ease; margin-top: 10px;">
+                    <i class="fas fa-gamepad"></i> 🚀 JOGAR AGORA - SUPER DIVERTIDO!
+                </button>
+            </div>
+
+            <style>
+                @keyframes pulse-glow {
+                    0%, 100% {
+                        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5), 0 0 0 0 rgba(243, 156, 18, 0.7);
+                    }
+                    50% {
+                        box-shadow: 0 15px 50px rgba(102, 126, 234, 0.8), 0 0 20px 10px rgba(243, 156, 18, 0);
+                    }
+                }
+            </style>
+
+            <!-- Calculadora Interativa -->
+            <div class="math-calculator">
+                <h2><i class="fas fa-calculator"></i> Calculadora Interativa</h2>
+                <div class="calculator">
+                    <div class="calculator-display">
+                        <input type="text" id="calc-display" readonly>
+                    </div>
+                    <div class="calculator-buttons">
+                        <button onclick="clearCalculator()" class="calc-btn calc-clear">C</button>
+                        <button onclick="deleteLast()" class="calc-btn calc-delete">⌫</button>
+                        <button onclick="appendToDisplay('/')" class="calc-btn calc-operator">÷</button>
+                        <button onclick="appendToDisplay('*')" class="calc-btn calc-operator">×</button>
+                        
+                        <button onclick="appendToDisplay('7')" class="calc-btn">7</button>
+                        <button onclick="appendToDisplay('8')" class="calc-btn">8</button>
+                        <button onclick="appendToDisplay('9')" class="calc-btn">9</button>
+                        <button onclick="appendToDisplay('-')" class="calc-btn calc-operator">−</button>
+                        
+                        <button onclick="appendToDisplay('4')" class="calc-btn">4</button>
+                        <button onclick="appendToDisplay('5')" class="calc-btn">5</button>
+                        <button onclick="appendToDisplay('6')" class="calc-btn">6</button>
+                        <button onclick="appendToDisplay('+')" class="calc-btn calc-operator">+</button>
+                        
+                        <button onclick="appendToDisplay('1')" class="calc-btn">1</button>
+                        <button onclick="appendToDisplay('2')" class="calc-btn">2</button>
+                        <button onclick="appendToDisplay('3')" class="calc-btn">3</button>
+                        <button onclick="calculate()" class="calc-btn calc-equals" rowspan="2">=</button>
+                        
+                        <button onclick="appendToDisplay('0')" class="calc-btn calc-zero">0</button>
+                        <button onclick="appendToDisplay('.')" class="calc-btn">.</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lessons-grid">
+                <!-- Operações Básicas -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <h3>Operações Básicas</h3>
+                    <p>Adição, subtração, multiplicação e divisão</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Adição</span>
+                        <span class="topic">Subtração</span>
+                        <span class="topic">Multiplicação</span>
+                        <span class="topic">Divisão</span>
+                    </div>
+                    <button class="lesson-button" onclick="startMathLesson('operacoes')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Frações -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-fraction"></i>
+                    </div>
+                    <h3>Frações</h3>
+                    <p>Entenda e opere com números fracionários</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Conceito</span>
+                        <span class="topic">Simplificação</span>
+                        <span class="topic">Operações</span>
+                        <span class="topic">Problemas</span>
+                    </div>
+                    <button class="lesson-button" onclick="startMathLesson('fracoes')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Álgebra -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-square-root-alt"></i>
+                    </div>
+                    <h3>Álgebra</h3>
+                    <p>Equações, expressões e funções</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Expressões</span>
+                        <span class="topic">Equações</span>
+                        <span class="topic">Sistemas</span>
+                        <span class="topic">Funções</span>
+                    </div>
+                    <button class="lesson-button" onclick="startMathLesson('algebra')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Geometria -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-shapes"></i>
+                    </div>
+                    <h3>Geometria</h3>
+                    <p>Formas, áreas, volumes e teoremas</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Formas Planas</span>
+                        <span class="topic">Áreas</span>
+                        <span class="topic">Volumes</span>
+                        <span class="topic">Teoremas</span>
+                    </div>
+                    <button class="lesson-button" onclick="startMathLesson('geometria')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Estatística -->
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Estatística</h3>
+                    <p>Dados, gráficos e probabilidade</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Médias</span>
+                        <span class="topic">Gráficos</span>
+                        <span class="topic">Probabilidade</span>
+                        <span class="topic">Análise</span>
+                    </div>
+                    <button class="lesson-button" onclick="startMathLesson('estatistica')">
+                        <i class="fas fa-play"></i> Começar
+                    </button>
+                </div>
+
+                <!-- Desafios Matemáticos -->
+                <div class="lesson-card special-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Desafios</h3>
+                    <p>Problemas lógicos e quebra-cabeças</p>
+                    <div class="lesson-topics">
+                        <span class="topic">Lógica</span>
+                        <span class="topic">Puzzles</span>
+                        <span class="topic">Olimpíadas</span>
+                        <span class="topic">Criatividade</span>
+                    </div>
+                    <button class="lesson-button special-button" onclick="startMathLesson('desafios')">
+                        <i class="fas fa-rocket"></i> Desafiar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Jogo da Tabuada -->
+            <div class="math-game">
+                <h2><i class="fas fa-gamepad"></i> Jogo da Tabuada</h2>
+                <div class="tabuada-game">
+                    <div class="game-stats">
+                        <div class="stat">
+                            <span class="stat-label">Pontos:</span>
+                            <span id="tabuada-score">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Acertos:</span>
+                            <span id="tabuada-correct">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Streak:</span>
+                            <span id="tabuada-streak">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="question-area">
+                        <div id="tabuada-question" class="math-question">
+                            Clique em "Novo Jogo" para começar!
+                        </div>
+                        <input type="number" id="tabuada-answer" class="math-input" placeholder="Sua resposta">
+                        <div class="game-buttons">
+                            <button onclick="startTabuadaGame()" class="game-btn start-btn">Novo Jogo</button>
+                            <button onclick="checkTabuadaAnswer()" class="game-btn check-btn">Verificar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para lições -->
+    <div id="lesson-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="lesson-content">
+                <!-- Conteúdo da lição será inserido aqui -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="matematica.js"></script>
+</body>
+</html>

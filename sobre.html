@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre - EduQuest | Plataforma Educacional Gamificada</title>
+    <link rel="stylesheet" href="styles-main.css">
+    <style>
+        .page-header {
+            padding: 150px 5% 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        .content-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 5%;
+        }
+        .about-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+        .about-card h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .about-card p {
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .team-member {
+            text-align: center;
+            padding: 2rem;
+            background: var(--light);
+            border-radius: 15px;
+        }
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🎓 EduQuest</div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="index.html#features">Recursos</a></li>
+                <li><a href="index.html#subjects">Matérias</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="ajuda.html">Ajuda</a></li>
+                <li><a href="eduquest-menu.html" class="nav-cta">🚀 Jogar Agora</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Sobre o EduQuest</h1>
+        <p>Conheça nossa missão de transformar educação em aventura</p>
+    </section>
+
+    <!-- Content -->
+    <section class="content-section">
+        <div class="about-card">
+            <h2>🎯 Nossa Missão</h2>
+            <p>O EduQuest nasceu com uma missão clara: tornar o aprendizado uma experiência divertida, engajante e eficaz para estudantes do Ensino Fundamental.</p>
+            <p>Acreditamos que a gamificação é uma ferramenta poderosa para motivar alunos, aumentar o engajamento e melhorar os resultados de aprendizagem. Por isso, criamos uma plataforma que combina conteúdo educacional de qualidade com mecânicas de jogo envolventes.</p>
+        </div>
+
+        <div class="about-card">
+            <h2>💡 O Que Oferecemos</h2>
+            <p><strong>250+ Questões Educacionais:</strong> Conteúdo cuidadosamente desenvolvido cobrindo Português, Matemática, História, Geografia e Ciências.</p>
+            <p><strong>Gamificação Completa:</strong> Sistema de XP, níveis, conquistas e bônus por profissão que mantém os alunos motivados.</p>
+            <p><strong>Personalização:</strong> Cada estudante pode criar seu próprio avatar e escolher uma profissão que se alinha com seus interesses.</p>
+            <p><strong>Aprendizado Contextualizado:</strong> Cada questão vem com explicações detalhadas e curiosidades educacionais.</p>
+        </div>
+
+        <div class="about-card">
+            <h2>🌟 Nossos Valores</h2>
+            <p><strong>Educação Acessível:</strong> Acreditamos que todos merecem acesso a ferramentas educacionais de qualidade.</p>
+            <p><strong>Diversão no Aprendizado:</strong> Aprender não precisa ser entediante. Queremos que estudantes se divirtam enquanto aprendem.</p>
+            <p><strong>Qualidade de Conteúdo:</strong> Todo nosso material é baseado no currículo oficial e desenvolvido com cuidado pedagógico.</p>
+            <p><strong>Inovação Constante:</strong> Estamos sempre melhorando e adicionando novos recursos à plataforma.</p>
+        </div>
+
+        <div class="about-card">
+            <h2>👨‍💻 Tecnologia</h2>
+            <p>O EduQuest é desenvolvido com tecnologias web modernas para garantir uma experiência fluida e responsiva em todos os dispositivos:</p>
+            <p>• HTML5, CSS3 e JavaScript puro (sem dependências pesadas)</p>
+            <p>• Canvas API para gráficos interativos</p>
+            <p>• LocalStorage para salvamento de progresso</p>
+            <p>• Design responsivo que funciona em desktop, tablet e mobile</p>
+        </div>
+
+        <div class="about-card">
+            <h2>🚀 Próximos Passos</h2>
+            <p>Estamos constantemente trabalhando para melhorar o EduQuest. Em breve:</p>
+            <p>• Modo multiplayer para competir com amigos</p>
+            <p>• Relatórios de progresso para professores e pais</p>
+            <p>• Mais matérias e conteúdo avançado</p>
+            <p>• Aplicativo mobile nativo</p>
+            <p>• Sistema de rankings e torneios</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 4rem;">
+            <a href="eduquest-menu.html" class="btn btn-primary btn-large">
+                🎮 Experimente Agora
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🎓 EduQuest</h3>
+                <p>Transformando educação em aventura desde 2025.</p>
+                <div class="social-links">
+                    <a href="https://github.com/cordeirotelecom" class="social-link" target="_blank">💻</a>
+                    <a href="#" class="social-link">📧</a>
+                    <a href="#" class="social-link">🐦</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="index.html#features">Recursos</a></li>
+                    <li><a href="index.html#subjects">Matérias</a></li>
+                    <li><a href="eduquest-menu.html">Jogar</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Informações</h3>
+                <ul>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="ajuda.html">Central de Ajuda</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <ul>
+                    <li>💻 GitHub: cordeirotelecom</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 EduQuest. Todos os direitos reservados. | Feito com ❤️ para educação.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

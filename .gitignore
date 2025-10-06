@@ -1,0 +1,42 @@
+# .gitignore para EduQuest
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Arquivos temporários
+*.tmp
+*.temp
+~*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node modules (se usar no futuro)
+node_modules/
+package-lock.json
+
+# Build outputs (se usar)
+dist/
+build/
+.cache/
+
+# Arquivos de teste
+test/
+*.test.js
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.*.local

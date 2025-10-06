@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 EduQuest - Aventura Educacional</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Quicksand:wght@500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0e27;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #game-canvas {
+            display: block;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            box-shadow: 0 0 50px rgba(102, 126, 234, 0.5);
+        }
+
+        /* HUD Superior */
+        .hud {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, rgba(10, 14, 39, 0.95) 0%, rgba(10, 14, 39, 0.8) 100%);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(102, 126, 234, 0.3);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .hud-left, .hud-center, .hud-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hud-item {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .hud-item:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        .hud-icon {
+            font-size: 1.5rem;
+        }
+
+        .hud-label {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .hud-value {
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .xp-bar {
+            width: 200px;
+            height: 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .xp-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #27ae60 0%, #2ecc71 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        /* Menu de disciplinas */
+        .subject-menu {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.9);
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+        }
+
+        .subject-btn {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .subject-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .subject-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: rgba(255,255,255,0.4);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Diálogo de questão */
+        .question-dialog {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 700px;
+            width: 90%;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 3px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .question-dialog.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .question-tema {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .question-nivel {
+            background: rgba(243, 156, 18, 0.2);
+            color: #e67e22;
+            padding: 8px 16px;
+            border-radius: 15px;
+            font-weight: 700;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .alternatives {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .alternative-btn {
+            background: rgba(102, 126, 234, 0.05);
+            border: 3px solid rgba(102, 126, 234, 0.2);
+            color: #2c3e50;
+            padding: 18px 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .alternative-btn:hover {
+            background: rgba(102, 126, 234, 0.1);
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .alternative-btn.correct {
+            background: linear-gradient(135deg, #d4f1de 0%, #b8e6c9 100%);
+            border-color: #27ae60;
+            color: #27ae60;
+        }
+
+        .alternative-btn.wrong {
+            background: linear-gradient(135deg, #fad7d7 0%, #f5c6c6 100%);
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+
+        .alternative-letter {
+            background: rgba(102, 126, 234, 0.2);
+            color: #667eea;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .explanation-box {
+            background: linear-gradient(135deg, #fff9f0 0%, #ffeddb 100%);
+            border-left: 5px solid #f39c12;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .explanation-box.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .explanation-title {
+            color: #e67e22;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .explanation-text {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .curiosity-box {
+            background: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid #3498db;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .curiosity-title {
+            color: #3498db;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .curiosity-text {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .next-question-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .next-question-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+        }
+
+        /* NPC Assistente */
+        .npc-helper {
+            position: fixed;
+            bottom: 200px;
+            left: 30px;
+            width: 120px;
+            height: 150px;
+            z-index: 1500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .npc-helper:hover {
+            transform: scale(1.1);
+        }
+
+        .npc-speech {
+            position: absolute;
+            bottom: 160px;
+            left: 0;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            max-width: 250px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .npc-speech.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .npc-speech::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 30px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid white;
+        }
+
+        /* Overlay de fundo */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1900;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Partículas de conquista */
+        .achievement-popup {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(243, 156, 18, 0.5);
+            transform: translateX(400px);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 3000;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .achievement-popup.show {
+            transform: translateX(0);
+        }
+
+        .achievement-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .achievement-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .achievement-desc {
+            font-size: 0.9rem;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        /* Loading screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1e3e 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 5000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-logo {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .loading-bar {
+            width: 300px;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loading-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            animation: loading 2s ease-in-out infinite;
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Tela de carregamento -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loading-logo">🎓</div>
+        <div class="loading-text">Carregando EduQuest...</div>
+        <div class="loading-bar">
+            <div class="loading-fill"></div>
+        </div>
+    </div>
+
+    <!-- HUD Superior -->
+    <div class="hud">
+        <div class="hud-left">
+            <div class="hud-item">
+                <span class="hud-icon">👤</span>
+                <div>
+                    <div class="hud-label">Jogador</div>
+                    <div class="hud-value" id="player-name">Herói</div>
+                </div>
+            </div>
+            <div class="hud-item">
+                <span class="hud-icon">💼</span>
+                <div>
+                    <div class="hud-label">Profissão</div>
+                    <div class="hud-value" id="player-career">Polímata</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hud-center">
+            <div class="hud-item">
+                <div>
+                    <div class="hud-label">Nível <span id="player-level">1</span></div>
+                    <div class="xp-bar">
+                        <div class="xp-fill" id="xp-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="hud-label" style="margin-top: 5px; font-size: 0.75rem;">
+                        <span id="current-xp">0</span> / <span id="max-xp">100</span> XP
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hud-right">
+            <div class="hud-item">
+                <span class="hud-icon">⭐</span>
+                <div>
+                    <div class="hud-label">Pontos</div>
+                    <div class="hud-value" id="player-score">0</div>
+                </div>
+            </div>
+            <div class="hud-item">
+                <span class="hud-icon">🏆</span>
+                <div>
+                    <div class="hud-label">Conquistas</div>
+                    <div class="hud-value" id="player-achievements">0/50</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas do jogo -->
+    <canvas id="game-canvas" width="1400" height="700"></canvas>
+
+    <!-- Menu de disciplinas -->
+    <div class="subject-menu">
+        <button class="subject-btn active" onclick="changeSubject('portugues')">
+            <span>✏️</span> Português
+        </button>
+        <button class="subject-btn" onclick="changeSubject('matematica')">
+            <span>🔢</span> Matemática
+        </button>
+        <button class="subject-btn" onclick="changeSubject('historia')">
+            <span>🏛️</span> História
+        </button>
+        <button class="subject-btn" onclick="changeSubject('geografia')">
+            <span>🌍</span> Geografia
+        </button>
+        <button class="subject-btn" onclick="changeSubject('ciencias')">
+            <span>🔬</span> Ciências
+        </button>
+    </div>
+
+    <!-- NPC Assistente -->
+    <div class="npc-helper" id="npc-helper" onclick="toggleNPCDialog()">
+        <canvas id="npc-canvas" width="120" height="150"></canvas>
+        <div class="npc-speech" id="npc-speech">
+            <div style="color: #667eea; font-weight: 700; margin-bottom: 8px;">💡 Dica do Professor</div>
+            <div style="color: #555; font-size: 0.9rem;" id="npc-text">
+                Clique em mim quando precisar de ajuda!
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeQuestion()"></div>
+
+    <!-- Diálogo de questão -->
+    <div class="question-dialog" id="question-dialog">
+        <div class="question-header">
+            <span class="question-tema" id="question-tema">Carregando...</span>
+            <span class="question-nivel" id="question-nivel">Nível 1</span>
+        </div>
+        
+        <div class="question-text" id="question-text">
+            Carregando pergunta...
+        </div>
+
+        <div class="alternatives" id="alternatives">
+            <!-- Alternativas serão inseridas aqui -->
+        </div>
+
+        <div class="explanation-box" id="explanation-box">
+            <div class="explanation-title">✅ Explicação:</div>
+            <div class="explanation-text" id="explanation-text"></div>
+            
+            <div class="curiosity-box">
+                <div class="curiosity-title">💡 Você Sabia?</div>
+                <div class="curiosity-text" id="curiosity-text"></div>
+            </div>
+        </div>
+
+        <button class="next-question-btn" id="next-question-btn" onclick="nextQuestion()" style="display: none;">
+            Próxima Questão →
+        </button>
+    </div>
+
+    <!-- Popup de conquista -->
+    <div class="achievement-popup" id="achievement-popup">
+        <div class="achievement-icon" id="achievement-icon">🏆</div>
+        <div class="achievement-title" id="achievement-title">Conquista Desbloqueada!</div>
+        <div class="achievement-desc" id="achievement-desc">Primeira questão respondida!</div>
+    </div>
+
+    <!-- Carregar questões -->
+    <script src="eduquest-questoes.js"></script>
+    
+    <!-- Carregar lógica do jogo -->
+    <script src="eduquest-game.js"></script>
+</body>
+</html>
